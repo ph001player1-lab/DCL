@@ -125,3 +125,28 @@ textarea.hc-input { resize: vertical; }
   .hc-meta > div { border-right: 0; border-bottom: 1px solid var(--line); }
   .hc-meta .wide { border-top: 0; }
 }
+
+/* стеклянная фигура */
+.hc-figwrap { padding: 14px 14px 4px; max-width: 540px; margin: 0 auto; }
+.hc-figwrap.wide { max-width: 720px; }
+.hc-seg { display: flex; gap: 3px; background: var(--hc-unk); border-radius: 12px; padding: 4px; }
+.hc-seg button { flex: 1 1 auto; min-width: 0; border: 0; background: transparent; border-radius: 9px; padding: 8px 2px; font-family: inherit; font-weight: 600; font-size: .84rem; line-height: 1.1; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.hc-seg button.on { background: var(--hc-sheet); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+.hc-figure { margin: 10px 0 0; border-radius: 18px; overflow: hidden; background: #f2eae5; }
+.hc-figure svg { display: block; width: 100%; height: auto; }
+.hc-figfoot { display: flex; justify-content: space-between; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding: 8px 2px 2px; }
+.hc-figfoot p, .hc-figcap { margin: 0; font-size: .84rem; color: var(--muted); }
+.hc-figcap { text-align: center; padding: 8px 4px 2px; }
+.hc-sex { display: inline-flex; gap: 2px; background: var(--hc-unk); border-radius: 10px; padding: 3px; flex: none; }
+.hc-sex button { border: 0; background: transparent; border-radius: 8px; padding: 5px 12px; font-family: inherit; font-weight: 600; font-size: .82rem; line-height: 1; color: var(--muted); cursor: pointer; }
+.hc-sex button.on { background: var(--hc-sheet); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+.hc-zones { font-size: .84rem; color: var(--muted); text-align: center; margin: 0 auto; padding: 0 18px 12px; max-width: 560px; }
+.hc-more { border-top: 1px solid var(--line); }
+.hc-more > summary { padding: 12px 18px; cursor: pointer; font-weight: 600; color: var(--ink); }
+.hc-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-top: 10px; }
+.hc-pair .hc-figure { margin-top: 6px; border-radius: 14px; }
+.hc-who { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: .9rem; min-width: 0; }
+.hc-who b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.hc-who .line { display: inline-block; width: 18px; height: 0; border-top: 3px solid; flex: none; }
+.hc-who .hc-sex { margin-left: auto; }
+@media (max-width: 420px) { .hc-seg button { font-size: .78rem; padding: 8px 5px; } .hc-who .hc-sex { margin-left: 0; } }
