@@ -454,7 +454,15 @@ function render() {
   $tip.style.opacity = 0;
   if (name === 'invite') {
     const code = h.get('invite'), a = decode(code);
-    if (a) LS.set('inviter', { code: encode(a), name: (h.get('n') || '').slice(0, 40) || 'Ваш знакомый', f: h.get('f') === 'w' ? 'w' : 'm' });
+    const inv = a ? { code: encode(a), name: (h.get('n') || '').slice(0, 40) || 'Ваш знакомый', f: h.get('f') === 'w' ? 'w' : 'm' } : null;
+    const m = me();
+    if (inv && m) {
+      if (inv.code === encode(m.answers)) { history.replaceState(null, '', '/passport/#me'); toast('Это ссылка на ваш собственный паспорт'); return renderPassport(m, true); }
+      const hash = `#compare=${encodeURIComponent(inv.code)}&n=${encodeURIComponent(inv.name)}&f=${inv.f}`;
+      history.replaceState(null, '', '/passport/' + hash);
+      return renderCompare(inv.code, inv.name, inv.f);
+    }
+    if (inv) LS.set('inviter', inv);
     history.replaceState(null, '', '/passport/');
     return renderHome();
   }
@@ -602,6 +610,14 @@ function renderLoad(error = '') {
 
 // ---------- сравнение ----------
 function inviteLink(m) { return `${location.origin}/passport/#invite=${encode(m.answers)}&n=${encodeURIComponent(m.name || '')}&f=${figOf()}`; }
+async function shareBack() {
+  const m = me(), B = window.__cmp?.[1]; if (!m || !B) return;
+  const inp = document.getElementById('sb-name');
+  if (inp) { const n = inp.value.trim().slice(0, 40); if (!n) { inp.focus(); return toast('Напишите своё имя — его увидит собеседник'); } m.name = n; LS.set('me', m); }
+  const url = inviteLink(m), text = `${m.name}: мой когнитивный паспорт готов. Откройте ссылку — увидите сравнение с вашим.`;
+  if (navigator.share) { try { await navigator.share({ title: 'Сравнение когнитивных паспортов', text, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  copy(url, `Ссылка скопирована — отправьте её: ${B.name}`);
+}
 async function shareInvite() {
   const m = me(); if (!m) return go('#test=quick');
   if (!m.name) {
@@ -623,7 +639,7 @@ function renderCompareStart() {
   }
   $hc.innerHTML = `<div class="hc-test">
     <h1 style="font-size:clamp(1.7rem,5vw,2.4rem)">Сравнить двух людей</h1>
-    <section class="hc-sec"><h2>Пригласить по ссылке</h2><p class="hc-note">Человек пройдёт тест и сразу увидит сравнение с вами. Ваш код — в самой ссылке, на сервер он не попадает.</p>
+    <section class="hc-sec"><h2>Пригласить по ссылке</h2><p class="hc-note">Собеседник пройдёт тест и сразу увидит сравнение с вами. Чтобы сравнение увидели и вы, он отправит вам ответную ссылку — кнопка «Отправить ссылку» будет у него на экране. Откройте её на этом же устройстве. Коды — в самих ссылках, на сервер они не попадают.</p>
       <div class="hc-row" style="margin-top:10px"><button class="btn primary" data-act="invite">Отправить приглашение</button></div></section>
     <section class="hc-sec"><h2>Вставить код другого человека</h2>
       <textarea class="hc-input mono" id="cm-code" rows="3" placeholder="HC1-…"></textarea>
@@ -680,6 +696,8 @@ function renderCompare(codeB, nameB, figB) {
   const PA = profile(A.answers), PB = profile(B.answers);
   const secs = buildCompare(PA, PB);
   $hc.innerHTML = `
+    <div class="hc-banner hc-reply"><p>Чтобы это сравнение появилось и у собеседника (<b>${esc(B.name)}</b>), отправьте ответную ссылку. Ваш код — в самой ссылке, на сервер он не попадает.</p>
+      <div class="hc-row">${m.name ? '' : '<input class="hc-input" id="sb-name" maxlength="40" placeholder="Ваше имя" style="max-width:220px">'}<button class="btn primary" data-act="send-back">Отправить ссылку: ${esc(B.name)}</button></div></div>
     <article class="hc-card">
       <div class="hc-card-head"><span>Сравнение паспортов</span><span>${C.version}</span></div>
       <div class="hc-figwrap wide">
@@ -726,6 +744,7 @@ document.addEventListener('click', async (e) => {
   if (act === 'copy-code') return copy(el.dataset.code, 'Код скопирован');
   if (act === 'copy-ai') return copy(document.getElementById('hc-ai').value, 'Инструкция скопирована');
   if (act === 'invite') return shareInvite();
+  if (act === 'send-back') return shareBack();
   if (act === 'retake') { if (confirm('Пройти тест заново? Текущий паспорт заменится новым.')) { LS.set('draft', null); go(`#test=${me()?.mode === 'full' ? 'full' : 'quick'}`); } return; }
   if (act === 'svg' || act === 'png') {
     const pp = window.__pp; if (!pp) return;
