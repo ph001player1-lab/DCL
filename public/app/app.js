@@ -615,6 +615,9 @@ async function renderStats() {
       <button class="btn primary wide" data-act="go" data-h="#book">Записаться на консультацию · бесплатно</button>
       <button class="btn wide" data-act="go" data-h="#chat?new=specialist">Задать вопрос специалисту</button>
       <a class="btn wide link" href="/books/potok-lyubvi.pdf" target="_blank" rel="noopener">Прочитать «Поток любви» — пособие по DCL (PDF)</a></section>
+    <section class="card"><h2>Когнитивный паспорт</h2>
+      <p class="muted small-note">Как вы устроены: видите ли образы, слышите ли внутренний голос, думаете словами или схемами. 12 вопросов — и паспорт, который можно сравнить с близким человеком.</p>
+      <a class="btn wide link" href="/passport/" target="_blank" rel="noopener">Узнать свою конфигурацию</a></section>
     <p class="muted small-note center">Цель DCL-терапии — заменить действия с нулями так, чтобы результат сохранился, а действия стали 111 или 11111.<br>Это инструмент самонаблюдения, не медицинская диагностика.</p>`;
 }
 
@@ -663,7 +666,7 @@ async function renderSettings() {
     <section class="card about"><h2>О методе</h2>
       <p><b>D</b> — желание, <b>C</b> — согласие, <b>L</b> — разрешение среды. Один — 3 знака, вдвоём — 5: D₁ C₁ D₂ C₂ L. Код с нулями — стресс в самом действии.</p>
       <p>Эустресс — действие, которое вы начали сами по желанию и с согласием (D=1, C=1). Связь кодов с аллостатической нагрузкой — гипотеза модели, а не медицинское измерение.</p>
-      <p><a href="/" target="_blank">О диагностике</a> · <a href="/#books" target="_blank">Книги</a> · <a href="https://t.me/DCL832" target="_blank" rel="noopener">Канал</a> · <a href="#chat">Связь и консультация</a> · <a href="/privacy/" target="_blank">Конфиденциальность</a></p>
+      <p><a href="/" target="_blank">О диагностике</a> · <a href="/#books" target="_blank">Книги</a> · <a href="/passport/" target="_blank">Когнитивный паспорт</a> · <a href="https://t.me/DCL832" target="_blank" rel="noopener">Канал</a> · <a href="#chat">Связь и консультация</a> · <a href="/privacy/" target="_blank">Конфиденциальность</a></p>
     </section>`;
 }
 

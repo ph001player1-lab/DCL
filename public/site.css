@@ -285,3 +285,16 @@ footer p { margin: 6px 0; }
 @media (max-width: 560px) {
   .steps.steps4, .grid4 { grid-template-columns: 1fr; }
 }
+
+/* Когнитивный паспорт — анонс на главной */
+.pt-box { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: center; background: #1c2220; color: #f6f4ef; border-radius: 20px; padding: 36px 40px; }
+.pt-box h2 { color: #f6f4ef; margin-top: 0; }
+.pt-box .sub { color: #d6d9d4; max-width: 60ch; }
+.pt-box .eyebrow { color: #8cc4ff; }
+.pt-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.pt-box .btn:not(.primary) { background: transparent; color: #f6f4ef; border-color: #4a524e; }
+.pt-code { font: 700 1.5rem/1.35 ui-monospace, Menlo, monospace; letter-spacing: .06em; color: #8cc4ff; margin: 0; }
+@media (max-width: 720px) {
+  .pt-box { grid-template-columns: minmax(0, 1fr); padding: 26px 20px; }
+  .pt-code { display: none; }
+}

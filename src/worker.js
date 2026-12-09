@@ -484,7 +484,7 @@ function serveStatic(request, url) {
   if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method Not Allowed', { status: 405 });
   let path = decodeURIComponent(url.pathname);
   if (path === '/webinar' || path.startsWith('/webinar/')) return Response.redirect(`${url.origin}/specialists/`, 301); // вебинар заменён разделом для специалистов
-  if (['/app', '/admin', '/privacy', '/terms', '/specialists'].includes(path)) return Response.redirect(`${url.origin}${path}/${url.search}`, 301);
+  if (['/app', '/admin', '/privacy', '/terms', '/specialists', '/passport'].includes(path)) return Response.redirect(`${url.origin}${path}/${url.search}`, 301);
   if (path.endsWith('/')) path += 'index.html';
   const f = STATIC[path];
   const headers = { 'x-content-type-options': 'nosniff', 'referrer-policy': 'same-origin' };
