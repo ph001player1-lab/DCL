@@ -1,0 +1,17 @@
+.planeta { max-width: 760px; padding-top: 40px; padding-bottom: 72px; }
+.planeta h1 { margin-bottom: 14px; }
+.planeta h2 { font-size: 1.35rem; margin: 44px 0 12px; }
+.planeta section { padding: 0; }
+.start { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.start .status { flex-basis: 100%; margin: 4px 0 0; color: var(--muted); }
+.btn:disabled { opacity: .45; cursor: default; }
+.steps-list { margin: 0; padding-left: 1.4em; }
+.steps-list li { margin: 0 0 10px; padding-left: 4px; }
+.muted { color: var(--muted); }
+.verdict { font-size: 1.15rem; font-weight: 650; margin: 0 0 16px; }
+.table-wrap { overflow-x: auto; }
+.planeta table { width: 100%; border-collapse: collapse; }
+.planeta th, .planeta td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.planeta th { color: var(--muted); font-weight: 600; font-size: .92rem; }
+.planeta td.num { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 700; }
+.planeta .cta { margin-top: 18px; }

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Опыт «Картинка» · Прекрасная зелёная планета</title>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="planeta.css">
+</head>
+<body>
+<main class="wrap planeta">
+  <p class="eyebrow">Прекрасная зелёная планета · опыт 1.2</p>
+  <h1>Картинка</h1>
+  <p class="lead">Виртуальная палочка касается вашей виртуальной руки. Настоящей руки ничего не касается. Проверяем, почувствуете ли вы что-нибудь.</p>
+
+  <div class="start">
+    <button class="btn primary" id="start" type="button" disabled>Начать в шлеме</button>
+    <button class="btn" id="quick" type="button" disabled>Короткая проверка, 1 минута</button>
+    <p class="status" id="status" role="status">Проверяю, поддерживает ли браузер VR…</p>
+  </div>
+
+  <section>
+    <h2>Как пройти</h2>
+    <ol class="steps-list">
+      <li>Откройте эту страницу в браузере Quest 3. Сядьте, отложите контроллеры, чтобы шлем видел руки.</li>
+      <li>Сложите большой и указательный пальцы правой руки, будто держите карандаш. В них появится палочка.</li>
+      <li>Водите кончиком палочки по левой ладони и пальцам. Настоящую левую руку правой не трогайте.</li>
+      <li>Отвечайте честно. «Нет, ничего» — такой же полезный ответ, как «да».</li>
+      <li>Всего 20 проб, около 15 минут. Закружилась голова или надоело — нажмите «Отключение» или снимите шлем.</li>
+    </ol>
+    <p class="muted">Кнопки в шлеме нажимаются так: наведите луч и сведите пальцы.</p>
+  </section>
+
+  <section id="results" hidden>
+    <h2>Результат</h2>
+    <p class="verdict" id="verdict"></p>
+    <div class="table-wrap"><table id="table"></table></div>
+    <p class="muted" id="meta"></p>
+    <div class="cta">
+      <button class="btn small" id="copy" type="button">Скопировать отчёт</button>
+      <button class="btn small" id="csv" type="button">Скачать таблицу</button>
+      <button class="btn small" id="json" type="button">Скачать все данные</button>
+      <button class="btn small" id="wipe" type="button">Удалить</button>
+    </div>
+  </section>
+
+  <p class="muted">Ответы хранятся только в этом браузере и никуда не отправляются.</p>
+</main>
+<script type="module" src="planeta.js"></script>
+</body>
+</html>
